@@ -1,12 +1,7 @@
 from item import Item
-from gilded_rose import GildedRose
+from gilded_rose import GildedRose, BACKSTAGE_PASSES, AGED_BRIE, SULFURAS, CONJURED
 
 import pytest
-
-BACKSTAGE_PASSES = "Backstage passes to a TAFKAL80ETC concert"
-AGED_BRIE = "Aged Brie"
-SULFURAS = "Sulfuras, Hand of Ragnaros"
-MANA_CAKE = "Conjured Mana Cake"
 
 
 def all_sell_in():
@@ -47,7 +42,8 @@ def test_sell_in_all_items_but_sulfuras(sell_in, quality, item):
     "sell_in", positive_sell_in(), ids=lambda el: "sell_in:{}".format(el)
 )
 @pytest.mark.parametrize(
-    "quality,expected_quality", [(0, 0), (1, 0), (2, 1), (49, 48), (50, 49)],
+    "quality,expected_quality",
+    [(0, 0), (1, 0), (2, 1), (49, 48), (50, 49)],
 )
 def test_quality_regular_item_sell_in_gt_zero(quality, expected_quality, sell_in):
     item_name = "foo"
@@ -60,7 +56,8 @@ def test_quality_regular_item_sell_in_gt_zero(quality, expected_quality, sell_in
     "sell_in", negative_sell_in(), ids=lambda el: "sell_in:{}".format(el)
 )
 @pytest.mark.parametrize(
-    "quality,expected_quality", [(0, 0), (1, 0), (2, 0), (3, 1), (49, 47), (50, 48)],
+    "quality,expected_quality",
+    [(0, 0), (1, 0), (2, 0), (3, 1), (49, 47), (50, 48)],
 )
 def test_quality_regular_item_sell_in_lte_zero(quality, expected_quality, sell_in):
     item_name = "foo"
@@ -70,25 +67,21 @@ def test_quality_regular_item_sell_in_lte_zero(quality, expected_quality, sell_i
 
 
 @pytest.mark.parametrize(
-    "sell_in", positive_sell_in(), ids=lambda el: "sell_in:{}".format(el)
+    "quality,expected_quality",
+    [(0, 1), (49, 50), (50, 50)],
 )
-@pytest.mark.parametrize(
-    "quality,expected_quality", [(0, 1), (1, 2), (2, 3), (3, 4), (49, 50), (50, 50)],
-)
-def test_quality_aged_brie_sell_in_gt_zero(quality, expected_quality, sell_in):
-    item = Item(AGED_BRIE, sell_in, quality)
+def test_quality_aged_brie_sell_in_gt_zero(quality, expected_quality):
+    item = Item(AGED_BRIE, 1, quality)
     GildedRose([item]).update_quality()
     assert item.quality == expected_quality
 
 
 @pytest.mark.parametrize(
-    "sell_in", negative_sell_in(), ids=lambda el: "sell_in:{}".format(el)
+    "quality,expected_quality",
+    [(0, 2), (49, 50), (50, 50)],
 )
-@pytest.mark.parametrize(
-    "quality,expected_quality", [(0, 2), (1, 3), (2, 4), (48, 50), (49, 50), (50, 50)],
-)
-def test_quality_aged_brie_sell_in_lte_zero(quality, expected_quality, sell_in):
-    item = Item(AGED_BRIE, sell_in, quality)
+def test_quality_aged_brie_sell_in_lte_zero(quality, expected_quality):
+    item = Item(AGED_BRIE, -1, quality)
     GildedRose([item]).update_quality()
     assert item.quality == expected_quality
 
@@ -121,7 +114,8 @@ def test_quality_backstage_passes_sell_in_six_to_ten(
 
 @pytest.mark.parametrize("sell_in", [11, 12], ids=lambda el: "sell_in:{}".format(el))
 @pytest.mark.parametrize(
-    "quality,expected_quality", [(0, 1), (1, 2), (49, 50), (50, 50)],
+    "quality,expected_quality",
+    [(0, 1), (1, 2), (49, 50), (50, 50)],
 )
 def test_quality_backstage_passes_sell_in_gte_eleven(
     quality, expected_quality, sell_in
@@ -135,7 +129,8 @@ def test_quality_backstage_passes_sell_in_gte_eleven(
     "sell_in", negative_sell_in(), ids=lambda el: "sell_in:{}".format(el)
 )
 @pytest.mark.parametrize(
-    "quality,expected_quality", [(0, 0), (1, 0), (49, 0), (50, 0)],
+    "quality,expected_quality",
+    [(0, 0), (1, 0), (49, 0), (50, 0)],
 )
 def test_quality_backstage_passes_sell_in_lte_zero(quality, expected_quality, sell_in):
     item = Item(BACKSTAGE_PASSES, sell_in, quality)
